@@ -62,3 +62,36 @@ public sealed class AccVm : Observable, FastBindings.Interfaces.IPropertyAccesso
         }
     }
 }
+
+/// <summary>MODE=async: one string, read as a plain property (A), a finished task (Done), a task on the thread pool (Run) or a slow
+/// getter (Slow). Setting A raises only the name in <see cref="Notify"/>, so every case pays for one notification.</summary>
+public sealed class TaskVm : INotifyPropertyChanged
+{
+    public static int WorkMicroseconds;
+    public string Notify = "A";
+    private string _a = "a";
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    public string A
+    {
+        get => _a;
+        set { if (_a == value) return; _a = value; PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(Notify)); }
+    }
+
+    public Task<string> Done => Task.FromResult(_a);
+
+    public Task<string> Run
+    {
+        get { var a = _a; var us = WorkMicroseconds; return Task.Run(() => { Work(us); return a; }); }
+    }
+
+    public string Slow { get { Work(WorkMicroseconds); return _a; } }
+
+    public static void Work(int microseconds)
+    {
+        if (microseconds <= 0) return;
+        var end = System.Diagnostics.Stopwatch.GetTimestamp() + microseconds * System.Diagnostics.Stopwatch.Frequency / 1_000_000;
+        while (System.Diagnostics.Stopwatch.GetTimestamp() < end) { }
+    }
+}

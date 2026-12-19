@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Compiled {Binding}, {ReflectionBinding} and FastBindings' CommonBinding on the same views, headless; and the checks
-       (MODE=checks), first-call costs (MODE=warmup) and a push loop for profiling (MODE=push). See README.md. -->
+       (MODE=checks), first-call costs (MODE=warmup), a push loop for profiling (MODE=push) and AsyncCommonBinding against CommonBinding (MODE=async). See README.md. -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <RollForward>Major</RollForward>

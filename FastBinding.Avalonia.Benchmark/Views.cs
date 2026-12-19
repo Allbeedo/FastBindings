@@ -11,3 +11,9 @@ public partial class FastAsyncTwoWay : Avalonia.Controls.UserControl { public Fa
 public partial class FastDottedCheck : Avalonia.Controls.UserControl { public FastDottedCheck() => Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(this); }
 public partial class FastNullCheck : Avalonia.Controls.UserControl { public FastNullCheck() => Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(this); }
 public partial class FastCacheCheck : Avalonia.Controls.UserControl { public FastCacheCheck() => Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(this); }
+public partial class AbAsyncOne : Avalonia.Controls.UserControl { public AbAsyncOne() => Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(this); }
+public partial class AbAsyncSlow : Avalonia.Controls.UserControl { public AbAsyncSlow() => Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(this); }
+public partial class AbAsyncTaskDone : Avalonia.Controls.UserControl { public AbAsyncTaskDone() => Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(this); }
+public partial class AbAsyncTaskRun : Avalonia.Controls.UserControl { public AbAsyncTaskRun() => Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(this); }
+public partial class AbSyncOne : Avalonia.Controls.UserControl { public AbSyncOne() => Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(this); }
+public partial class AbSyncSlow : Avalonia.Controls.UserControl { public AbSyncSlow() => Avalonia.Markup.Xaml.AvaloniaXamlLoader.Load(this); }
